@@ -1,0 +1,55 @@
+.customer-orders-container {
+    margin-top: 24px;
+    font-family: "Inter", sans-serif;
+
+    div {
+        margin-bottom: 12px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background-color: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        margin-top: 12px;
+    }
+
+    th,
+    td {
+        padding: 12px 14px;
+        font-size: 14px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+        background-color: #eef2f7;
+        font-weight: 600;
+        color: #333;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #fafbfc;
+    }
+
+    tbody tr:hover {
+        background-color: #eef5ff;
+        transition: background-color 0.25s ease;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        th,
+        td {
+            font-size: 13px;
+            padding: 10px;
+        }
+    }
+}
