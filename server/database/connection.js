@@ -1,38 +1,37 @@
-// database/connection.js
 const mysql2 = require("mysql2");
-require('dotenv').config(); // Load environment variables from .env file
+require('dotenv').config();
 
 let connectionParams;
 
-// Use flag to toggle between localhost and server configurations
 const useLocalhost = process.env.USE_LOCALHOST === 'true';
 
 if (useLocalhost) {
-    console.log("Inside local")
-    connectionParams = {
-        user: "root",
-        host: "localhost",
-        password: "root",
-        database: "e_commerce",
-    };
+  console.log("Inside local");
+  connectionParams = {
+    host: "localhost",
+    user: "root",
+    password: "root",
+    database: "e_commerce",
+  };
 } else {
-    connectionParams = {
-        user: process.env.DB_SERVER_USER,
-        host: process.env.DB_SERVER_HOST,
-        password: process.env.DB_SERVER_PASSWORD,
-        database: process.env.DB_SERVER_DATABASE,
-    };
+  console.log("Using Railway DB");
+  connectionParams = {
+    host: process.env.DB_SERVER_HOST,
+    user: process.env.DB_SERVER_USER,
+    password: process.env.DB_SERVER_PASSWORD,
+    database: process.env.DB_SERVER_DATABASE,
+    port: process.env.DB_SERVER_PORT,
+    ssl: {
+      rejectUnauthorized: true
+    }
+  };
 }
-
-
 
 const pool = mysql2.createConnection(connectionParams);
 
 pool.connect((err) => {
-    if (err) console.log(err.message);
-    else console.log("DB Connection Done")
+  if (err) console.log(err);
+  else console.log("DB Connected to Railway");
 });
 
-// Export the pool
 module.exports = pool;
-
