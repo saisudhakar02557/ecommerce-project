@@ -6,32 +6,46 @@ let connectionParams;
 const useLocalhost = process.env.USE_LOCALHOST === 'true';
 
 if (useLocalhost) {
-  console.log("Inside local");
+  console.log("--- Connecting to Localhost MySQL ---");
   connectionParams = {
     host: "localhost",
     user: "root",
     password: "root",
     database: "e_commerce",
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
   };
 } else {
-  console.log("Using Railway DB");
+  console.log("--- Connecting to AWS RDS ---");
   connectionParams = {
-    host: process.env.DB_SERVER_HOST,
-    user: process.env.DB_SERVER_USER,
-    password: process.env.DB_SERVER_PASSWORD,
-    database: process.env.DB_SERVER_DATABASE,
-    port: process.env.DB_SERVER_PORT,
+    host: process.env.AWS_RDS_HOST,
+    user: process.env.AWS_RDS_USER,
+    password: process.env.AWS_RDS_PASSWORD,
+    database: "e_commerce", // We define the DB here so the Pool auto-selects it
+    port: process.env.AWS_RDS_PORT,
     ssl: {
-      rejectUnauthorized: true
-    }
+      rejectUnauthorized: false
+    },
+    // --- POOL SETTINGS (The Fix) ---
+    waitForConnections: true,
+    connectionLimit: 10, // Allows up to 10 simultaneous connections
+    queueLimit: 0
   };
 }
 
-const pool = mysql2.createConnection(connectionParams);
+// CHANGE: Use createPool instead of createConnection
+const pool = mysql2.createPool(connectionParams);
 
-pool.connect((err) => {
-  if (err) console.log(err);
-  else console.log("DB Connected to Railway");
+// Optional: Test the connection when the server starts
+// This isn't strictly necessary for the pool to work, but it gives you the console log you want.
+pool.getConnection((err, connection) => {
+  if (err) {
+    console.error("Database Connection Failed:", err.message);
+  } else {
+    console.log("Database Connected Successfully!");
+    connection.release(); // Important: Release it back to the pool immediately
+  }
 });
 
 module.exports = pool;

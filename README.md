@@ -18,10 +18,22 @@ This project is an E-commerce platform designed to provide users with a convenie
     Other tools:
         Git (for version control)
 
+## Deployemnet 
+
+AWS RDS - MySql Migrartion
+AWS Elastic Bean Stalk - Backend Deployement 
+AWS Amplify - Frontend Deployement 
+AWS Cloud Front - to connect secured (HTTPS) frontend to Unsecred Backend
+
+
+
 ## Getting Started
 Installation
 
 Please Note: Application will take some time to boot up 
+
+
+### --------- IN LOCAL --------------
 
 
 ### Server Setup: 
@@ -41,19 +53,11 @@ Please Note: Application will take some time to boot up
     npm run start
 
 
-### Database  Setup:
-
-We are using Mysql in this project.
-
-In database folder we have createTables.sql use this file to create table in MySQLWorkBench and execute 
-
-create 2 Users from UI runs at localhost 3000
-
-Admin@gmail.com 
-1234@abcd           as AMDIN
+admin@gmail.com 
+admin@123           as AMDIN
 
 
-User@gmail.com
-1234@user           as Customer
+user@gmail.com
+user@123
 
 
