@@ -20,10 +20,10 @@ This project is an E-commerce platform designed to provide users with a convenie
 
 ## Deployemnet 
 
-AWS RDS - MySql Migrartion
-AWS Elastic Bean Stalk - Backend Deployement 
-AWS Amplify - Frontend Deployement 
-AWS Cloud Front - to connect secured (HTTPS) frontend to Unsecred Backend
+    AWS RDS - MySql Migrartion
+    AWS Elastic Bean Stalk - Backend Deployement 
+    AWS Amplify - Frontend Deployement 
+    AWS Cloud Front - to connect secured (HTTPS) frontend to Unsecred Backend
 
 
 
